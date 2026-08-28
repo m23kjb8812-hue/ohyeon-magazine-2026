@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026학년도 오현중학교 교지(소식지) 원고 수집관</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ohyeon: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- 학교 로고 및 시스템 명 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+            오
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">오현중학교</span>
+              <span class="text-xs px-2.5 py-0.5 bg-blue-100 text-blue-800 font-bold rounded-full">2026 교지</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">1년의 기록 · 교지(소식지) 원고 및 사진 수집 시스템</p>
+          </div>
+        </div>
+
+        <!-- 탭 네비게이션 버튼 (지면 미리보기 삭제됨) -->
+        <nav class="flex items-center gap-1.5 sm:gap-2">
+          <button data-tab="submit" class="tab-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm">
+            <i data-lucide="edit-3" class="w-4 h-4"></i>
+            <span>원고 등록</span>
+          </button>
+          <button data-tab="gallery" class="tab-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <i data-lucide="grid" class="w-4 h-4"></i>
+            <span>접수 현황 (모아보기)</span>
+          </button>
+          <button data-tab="admin" class="tab-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>편집 관리 (엑셀)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 상단 배너 -->
+  <section class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white py-8 px-4 shadow-inner">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-800/60 rounded-full text-xs font-semibold text-blue-200 border border-blue-700/50 mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+          2026학년도 오현중학교 교지(소식지) 제작을 위한 원고 접수
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          오현의 1년, 소중한 교육활동의 기록
+        </h1>
+        <p class="text-xs sm:text-sm text-blue-100/80 mt-1 max-w-2xl">
+          선생님들께서 운영하신 자율동아리, 교과활동, 대회 및 행사 프로그램의 사진과 내용을 등록해주세요.
+        </p>
+      </div>
+
+      <!-- 실시간 접수 통계 뱃지 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full md:w-auto">
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-3 text-center min-w-[90px]">
+          <span class="text-xs text-blue-200 block">전체 접수</span>
+          <span id="statTotalArticles" class="text-xl font-black text-white">0</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-3 text-center min-w-[90px]">
+          <span class="text-xs text-emerald-300 block">수록 확정</span>
+          <span id="statConfirmedArticles" class="text-xl font-black text-emerald-400">0</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-3 text-center min-w-[90px]">
+          <span class="text-xs text-indigo-200 block">자율동아리</span>
+          <span id="statClubs" class="text-xl font-black text-indigo-300">0</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-3 text-center min-w-[90px]">
+          <span class="text-xs text-amber-200 block">교과/대회</span>
+          <span id="statCurriculum" class="text-xl font-black text-amber-300">0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인 컨텐츠 영역 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ============================================== -->
+    <!-- 탭 1: 원고 등록 및 수정 폼 (Submit & Edit Tab) -->
+    <!-- ============================================== -->
+    <div id="tab-submit" class="tab-pane">
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+        
+        <!-- 수정 모드 알림 배너 -->
+        <div id="editModeBanner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-900">
+            <i data-lucide="edit" class="w-5 h-5 text-amber-600 shrink-0"></i>
+            <span>[원고 수정 모드] '<span id="editArticleIdText" class="text-blue-700"></span>' 원고를 수정하고 있습니다.</span>
+          </div>
+          <button type="button" id="cancelEditBtn" class="px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl text-xs font-bold shrink-0 transition">
+            수정 취소
+          </button>
+        </div>
+
+        <div class="border-b border-slate-100 pb-6 mb-8">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
+              <i data-lucide="pen-tool" class="w-6 h-6"></i>
+            </span>
+            교지(소식지) 원고 기입 및 사진 첨부
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 pl-11">
+            오현중학교 교지에 수록될 프로그램/동아리 제목, 사진, 활동 내용을 입력해주세요.
+          </p>
+        </div>
+
+        <form id="magazineSubmitForm" class="space-y-8">
+          
+          <!-- 1단계: 기본 정보 -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 border-l-4 border-blue-600 pl-2.5">
+              1. 활동 및 프로그램 기본 정보
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- 프로그램/동아리 제목 (필수) -->
+              <div class="md:col-span-2">
+                <label for="articleTitle" class="block text-xs font-bold text-slate-700 mb-1">
+                  프로그램 / 동아리 제목 <span class="text-rose-500">* (필수)</span>
+                </label>
+                <input type="text" id="articleTitle" required
+                  placeholder="예: 자율동아리 [오현테크] 1년 활동 결산"
+                  class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none transition bg-slate-50/50 hover:bg-white focus:bg-white">
+              </div>
+
+              <!-- 부제목 / 한줄 요약 -->
+              <div class="md:col-span-2">
+                <label for="articleSubtitle" class="block text-xs font-bold text-slate-700 mb-1">
+                  부제목 또는 한 줄 요약 (선택)
+                </label>
+                <input type="text" id="articleSubtitle"
+                  placeholder="예: 알고리즘 코딩부터 아두이노 트랙 주행까지"
+                  class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none transition bg-slate-50/50 hover:bg-white focus:bg-white">
+              </div>
+
+              <!-- 카테고리 (필수) -->
+              <div>
+                <label for="articleCategory" class="block text-xs font-bold text-slate-700 mb-1">
+                  카테고리 구분 <span class="text-rose-500">* (필수)</span>
+                </label>
+                <select id="articleCategory" required
+                  class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                  <option value="">카테고리를 선택하세요</option>
+                  <option value="club">🎨 자율동아리 및 동아리 활동</option>
+                  <option value="curriculum">📚 교과활동 및 융합 수업 프로젝트</option>
+                  <option value="competition">🏆 대회 및 교외 프로그램 (경진대회, 체험학습 등)</option>
+                  <option value="event">🏫 학교/학급 행사 (축제, 체육대회, 연주회 등)</option>
+                  <option value="essay">✍️ 자유 기고 / 칼럼</option>
+                </select>
+              </div>
+
+              <!-- 활동 기간 / 일시 -->
+              <div>
+                <label for="articleDate" class="block text-xs font-bold text-slate-700 mb-1">
+                  활동 기간 또는 일시
+                </label>
+                <input type="text" id="articleDate"
+                  placeholder="예: 2026.03 ~ 2026.11 또는 2026년 9월"
+                  class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+              </div>
+
+              <!-- 참여 대상 / 학년 및 인원 -->
+              <div class="md:col-span-2">
+                <label for="targetGrade" class="block text-xs font-bold text-slate-700 mb-1">
+                  참여 대상 / 학년 및 인원
+                </label>
+                <input type="text" id="targetGrade"
+                  placeholder="예: 1~3학년 (동아리원 18명) 또는 2학년 전체"
+                  class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2단계: 사진 첨부 (필수 요구사항 충족) -->
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 border-l-4 border-blue-600 pl-2.5">
+                2. 사진 첨부 <span class="text-rose-500">* (필수)</span>
+              </h3>
+              <span class="text-xs text-slate-500">다중 업로드 지원 / 사진별 캡션 입력 가능</span>
+            </div>
+
+            <!-- 파일 드롭존 -->
+            <div id="photoDropZone"
+              class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/70 hover:bg-blue-50/40 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all duration-200 group">
+              <input type="file" id="photoInput" multiple accept="image/*" class="hidden">
+              <div class="w-12 h-12 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i data-lucide="image-plus" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-700">
+                사진을 이곳으로 드래그하거나 <span class="text-blue-600 underline">클릭하여 선택</span>하세요
+              </p>
+              <p class="text-xs text-slate-400 mt-1">
+                JPG, PNG, WebP 등 이미지 파일 (여러 장 동시 선택 가능)
+              </p>
+            </div>
+
+            <!-- 첨부된 사진 목록 및 캡션 입력 갤러리 -->
+            <div id="uploadedPhotosList"></div>
+          </div>
+
+          <!-- 3단계: 상세 활동 내용 (수정 요청: 성과 및 배운점 삭제, 교사 작성 중심) -->
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 border-l-4 border-blue-600 pl-2.5">
+                3. 교지 수록 활동 내용 <span class="text-rose-500">* (필수)</span>
+              </h3>
+              <span class="text-xs text-slate-400">현재 글자 수: <strong id="charCount" class="text-blue-600">0</strong>자</span>
+            </div>
+
+            <div>
+              <label for="articleContent" class="block text-xs font-bold text-slate-700 mb-1">
+                활동 내용 및 운영 개요 <span class="text-rose-500">* (필수)</span>
+              </label>
+              <textarea id="articleContent" rows="8" required
+                placeholder="1년 동안 진행된 프로그램 또는 동아리의 주요 활동 내용, 운영 과정, 행사 진행 내용 등을 자유롭게 작성해주세요. 교지 편집위원회에서 지면 구성 시 원고로 활용됩니다."
+                class="w-full p-4 border border-slate-300 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 outline-none leading-relaxed transition bg-slate-50/50 hover:bg-white focus:bg-white"></textarea>
+            </div>
+
+            <!-- 키워드 태그 -->
+            <div>
+              <label for="articleTags" class="block text-xs font-bold text-slate-700 mb-1">
+                관련 키워드 태그 (콤마로 구분, 선택)
+              </label>
+              <input type="text" id="articleTags"
+                placeholder="예: 자율동아리, AI로봇, 오현테크"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            </div>
+          </div>
+
+          <!-- 4단계: 작성자 정보 (수정 요청: 성명란만 간소화) -->
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 border-l-4 border-blue-600 pl-2.5">
+              4. 작성자 정보
+            </h3>
+            
+            <div>
+              <label for="authorName" class="block text-xs font-bold text-slate-700 mb-1">
+                작성자 성명 (교사명)
+              </label>
+              <input type="text" id="authorName" placeholder="예: 홍길동 선생님 또는 담당 교사 성명"
+                class="w-full sm:w-80 px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            </div>
+          </div>
+
+          <!-- 제출 액션 버튼 -->
+          <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button type="reset" onclick="resetForm()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-bold transition">
+              초기화
+            </button>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span id="submitBtnText">원고 및 사진 접수하기</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- ============================================== -->
+    <!-- 탭 2: 접수 현황 모아보기 (Gallery Tab) -->
+    <!-- ============================================== -->
+    <div id="tab-gallery" class="tab-pane hidden">
+      <div class="space-y-6">
+        
+        <!-- 검색 및 카테고리 필터 컨트롤 바 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <!-- 카테고리 필터 버튼 -->
+          <div id="categoryFilters" class="flex items-center gap-1.5 flex-wrap w-full md:w-auto">
+            <button data-filter="all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm">
+              전체 보기
+            </button>
+            <button data-filter="club" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+              🎨 자율동아리
+            </button>
+            <button data-filter="curriculum" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+              📚 교과활동
+            </button>
+            <button data-filter="competition" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+              🏆 대회 및 교외
+            </button>
+            <button data-filter="event" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+              🏫 학교 행사
+            </button>
+            <button data-filter="essay" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+              ✍️ 자유 기고
+            </button>
+          </div>
+
+          <!-- 검색창 -->
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="gallerySearch" placeholder="원고 제목, 내용, 작성자 검색..."
+              class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50 focus:bg-white transition">
+          </div>
+        </div>
+
+        <!-- 갤러리 개수 표시 및 신규 등록 안내 -->
+        <div class="flex items-center justify-between px-1">
+          <p id="galleryCount" class="text-xs font-bold text-slate-500 font-mono">총 0건의 접수 원고</p>
+          <button onclick="switchTab('submit')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> 새 원고 작성하기
+          </button>
+        </div>
+
+        <!-- 원고 카드 그리드 컨테이너 -->
+        <div id="galleryCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 탭 3: 편집위원회 관리 대시보드 (Admin Tab) -->
+    <!-- ============================================== -->
+    <div id="tab-admin" class="tab-pane hidden">
+      <div class="space-y-6">
+        
+        <!-- 관리 툴바 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
+              교지 편집위원회 원고 관리 센터
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              접수된 원고를 검토하고 수록 여부를 지정하거나 엑셀(CSV) 파일로 일괄 내려받습니다.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap w-full md:w-auto justify-end">
+            <button onclick="exportToCsv()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              엑셀(CSV) 다운로드
+            </button>
+            <button onclick="exportToJson()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              데이터 백업
+            </button>
+            <label class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              백업 복구
+              <input type="file" accept=".json" onchange="importFromJson(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <!-- 원고 관리 테이블 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                  <th class="px-4 py-3.5 w-12">No</th>
+                  <th class="px-4 py-3.5">프로그램 / 동아리 명</th>
+                  <th class="px-4 py-3.5">카테고리</th>
+                  <th class="px-4 py-3.5">작성자(교사)</th>
+                  <th class="px-4 py-3.5">접수일</th>
+                  <th class="px-4 py-3.5">수록 상태</th>
+                  <th class="px-4 py-3.5 text-right">수정 / 삭제</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 상세 보기 & 수정/삭제 모달 -->
+  <div id="articleModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button id="closeModalBtn" class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition z-10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-12">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">오현중학교 교지편집위원회</span>
+        <span>· 2026학년도 1년의 기록</span>
+      </div>
+      <p class="text-slate-400">Ohyeon Middle School Annual Magazine Editorial Platform</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/sampleData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
